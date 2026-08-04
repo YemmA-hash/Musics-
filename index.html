@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEOFFREY Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js & OrbitControls Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <!-- jsmediatags Library for ID3 Album Art Extraction -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
+</head>
+<body>
+
+    <!-- Ambient Album Art Backdrop Layer -->
+    <div id="ambientBackdrop" class="ambient-backdrop"></div>
+
+    <!-- 2D Canvas Visualizer -->
+    <canvas id="visualizerCanvas"></canvas>
+
+    <!-- 3D Three.js Visualizer Container -->
+    <div id="threeContainer"></div>
+
+    <!-- Drag & Drop Screen Overlay -->
+    <div id="dropOverlay">
+        <h2>Drop your audio files here to play! 🎶</h2>
+    </div>
+
+    <!-- Centered Control Card UI -->
+    <div class="control-card" id="controlCard">
+        <h1>GEOFFREY <span>Visualizer</span></h1>
+        <p class="subtitle">PLAY ME A NICE SONG!!!👀 🥰 ✨</p>
+
+        <!-- Album Art Display Box -->
+        <div class="album-art-container" id="albumArtContainer">
+            <div id="albumArtPlaceholder" class="art-placeholder">🎵</div>
+            <img id="albumArtImg" src="" alt="Album Art" style="display: none;">
+        </div>
+
+        <!-- Main Action Buttons -->
+        <div class="button-group">
+            <label for="audioFile" class="btn file-btn">Add Songs 🎧</label>
+            <input type="file" id="audioFile" accept="audio/*" multiple style="opacity: 0; position: absolute; z-index: -1; width: 0; height: 0;">
+            <button id="micBtn" class="btn mic-btn">Live Mic 🎙️</button>
+        </div>
+
+        <!-- Mode Buttons Row 1 -->
+        <div class="mode-selector">
+            <button class="mode-btn active" onclick="setMode('bars', event)">MISTER DJ 📊</button>
+            <button class="mode-btn" onclick="setMode('circle', event)">ROUND ⭕</button>
+            <button class="mode-btn" onclick="setMode('wave', event)">BIG LINE 🌊</button>
+        </div>
+
+        <!-- Mode Buttons Row 2 (3D Sphere & Auto-Cycle) -->
+        <div class="mode-selector">
+            <button class="mode-btn" onclick="setMode('3d', event)">3D SPHERE 🔮</button>
+            <button id="autoCycleBtn" class="btn auto-cycle-btn" onclick="toggleAutoCycle()" title="Auto-Cycle Modes">Auto-Cycle: OFF ♻️</button>
+        </div>
+
+        <!-- 3D Morph Sub-menu -->
+        <div class="morph-container" id="morphContainer" style="display: none;">
+            <span class="morph-label">3D Morph:</span>
+            <div class="morph-buttons">
+                <button class="morph-btn active" onclick="setMorphShape('sphere', event)">Sphere</button>
+                <button class="morph-btn" onclick="setMorphShape('torus', event)">Torus</button>
+                <button class="morph-btn" onclick="setMorphShape('plane', event)">Plane</button>
+            </div>
+        </div>
+
+        <!-- Theme Selector Dropdown -->
+        <div class="theme-selector">
+            <select id="themeSelect" onchange="setColorTheme(this.value, event)">
+                <option value="cyberpunk">Cyberpunk Neon</option>
+                <option value="synthwave">Synthwave Sunset</option>
+                <option value="matrix">Matrix Green</option>
+                <option value="neon">Electric Gold</option>
+                <option value="dynamic">Rainbow (Auto)</option>
+            </select>
+        </div>
+
+        <!-- Equalizer Sliders -->
+        <div class="eq-container">
+            <div class="eq-group">
+                <label for="bassGain">Bass</label>
+                <input type="range" id="bassGain" min="-12" max="12" value="0" step="0.5">
+            </div>
+            <div class="eq-group">
+                <label for="midGain">Mid</label>
+                <input type="range" id="midGain" min="-12" max="12" value="0" step="0.5">
+            </div>
+            <div class="eq-group">
+                <label for="trebleGain">Treble</label>
+                <input type="range" id="trebleGain" min="-12" max="12" value="0" step="0.5">
+            </div>
+        </div>
+
+        <!-- Playlist Header & Clear Button -->
+        <div class="playlist-header">
+            <h3>Saved Songs</h3>
+            <button id="clearDbBtn" class="btn danger-btn">Clear 🗑️</button>
+        </div>
+
+        <!-- Playlist Box -->
+        <ul id="playlist" class="playlist-list">
+            <li>Load audio files above or drag & drop anywhere...</li>
+        </ul>
+
+        <!-- Custom Styled Audio Player Bar -->
+        <div class="player-wrapper">
+            <div class="playback-controls">
+                <button id="prevBtn" class="btn icon-btn" onclick="playPrevious()" title="Previous Track">⏮️</button>
+                <audio id="audioPlayer" controls></audio>
+                <button id="nextBtn" class="btn icon-btn" onclick="playNext()" title="Next Track">⏭️</button>
+                <button id="shuffleBtn" class="btn icon-btn" onclick="toggleShuffle()" title="Toggle Shuffle">🔀</button>
+                <button id="repeatBtn" class="btn icon-btn" onclick="toggleRepeat()" title="Toggle Repeat">➡️</button>
+            </div>
+        </div>
+
+        <!-- Footer Help Text -->
+        <p class="footer-info">Press <span class="key-tag">[F]</span> Fullscreen | <span class="key-tag">[H]</span> Hide Controls</p>
+    </div>
+
+    <!-- Toggle UI Button -->
+    <button id="toggleUiBtn" class="ui-toggle-btn" title="Toggle Interface">👁️</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
